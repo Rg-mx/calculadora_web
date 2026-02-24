@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+
+    <h1>Calculadora Web</h1>
+    <button onclick="ver('triangulo')">Triángulo</button>
+    <button onclick="ver('esfera')">Esfera</button>
+    <button onclick="ver('divisas')">Divisas</button>
+
+    <div id="triangulo" style="display:none;">
+        <h3>Área del Triángulo</h3>
+        <input type="number" id="b" placeholder="Base">
+        <input type="number" id="h" placeholder="Altura">
+        <button onclick="calcTri()">Calcular</button>
+    </div>
+
+    <div id="esfera" style="display:none;">
+        <h3>Volumen de la Esfera</h3>
+        <input type="number" id="r" placeholder="Radio">
+        <button onclick="calcEsf()">Calcular</button>
+    </div>
+
+    <div id="divisas" style="display:none;">
+        <h3>Dólares a Euros</h3>
+        <input type="number" id="d" placeholder="Dólares">
+        <button onclick="calcDiv()">Convertir</button>
+    </div>
+
+    <p id="error" style="color: red;"></p>
+    <p id="res"></p>
+
+    <script>
+      
+        function ver(id) {
+            document.getElementById('triangulo').style.display = 'none';
+            document.getElementById('esfera').style.display = 'none';
+            document.getElementById('divisas').style.display = 'none';
+            
+            document.getElementById(id).style.display = 'block';
+            document.getElementById('res').innerText = "";
+            document.getElementById('error').innerText = "";
+        }
+
+        function validar(num) {
+            if (num === "" || parseFloat(num) <= 0) {
+                document.getElementById('error').innerText = "Error: El número debe ser positivo.";
+                document.getElementById('res').innerText = "";
+                return false;
+            }
+            document.getElementById('error').innerText = "";
+            return true;
+        }
+
+        function calcTri() {
+            let base = document.getElementById('b').value;
+            let alt = document.getElementById('h').value;
+            if (validar(base) && validar(alt)) {
+                let a = (base * alt) / 2;
+                document.getElementById('res').innerText = "Resultado: " + a;
+            }
+        }
+
+        function calcEsf() {
+            let rad = document.getElementById('r').value;
+            if (validar(rad)) {
+                let v = (4/3) * 3.14 * (rad * rad * rad);
+                document.getElementById('res').innerText = "Resultado: " + v.toFixed(2);
+            }
+        }
+
+        function calcDiv() {
+            let dol = document.getElementById('d').value;
+            if (validar(dol)) {
+                let peso = dol * 20;
+                document.getElementById('res').innerText = dol + " USD son " + peso.toFixed(2) + " pesos.";
+            }
+        }
+    </script>
+</body>
+</html>
